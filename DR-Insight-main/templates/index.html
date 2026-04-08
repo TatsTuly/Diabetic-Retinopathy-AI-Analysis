@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DR Insight - Diabetic Retinopathy AI Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Page Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <svg class="preloader-icon" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="22" fill="url(#preloaderGradient)" opacity="0.2"/>
+                    <circle cx="24" cy="24" r="18" stroke="url(#preloaderStroke)" stroke-width="2.5" class="preloader-circle"/>
+                    <circle cx="24" cy="24" r="10" fill="url(#preloaderGradient)" class="preloader-pulse"/>
+                    <circle cx="24" cy="24" r="5" fill="#ffffff"/>
+                    <defs>
+                        <linearGradient id="preloaderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="preloaderStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#06b6d4;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#6366f1;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h2 class="preloader-title">DR Insight <span class="preloader-ai">AI</span></h2>
+            <p class="preloader-text">Loading Advanced AI Analysis</p>
+            <div class="preloader-bar">
+                <div class="preloader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon-wrapper">
+                    <svg class="logo-icon" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="24" r="22" fill="url(#logoGradient)" opacity="0.2"/>
+                        <circle cx="24" cy="24" r="18" stroke="url(#logoGradient)" stroke-width="2.5"/>
+                        <circle cx="24" cy="24" r="10" fill="url(#logoGradient)"/>
+                        <circle cx="24" cy="24" r="5" fill="#ffffff"/>
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">DR Insight <span class="logo-ai">AI</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About DR</a></li>
+                <li><a href="#stages" class="nav-link">Stages</a></li>
+                <li><a href="#analysis" class="nav-link">Analysis</a></li>
+                <li><a href="#prevention" class="nav-link">Prevention</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                    <span>Advanced AI Detection</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Diabetic Retinopathy</span>
+                    <span class="title-gradient">AI Analysis</span>
+                </h1>
+                <p class="hero-subtitle">Early Detection Saves Vision</p>
+                <p class="hero-description">
+                    Advanced artificial intelligence for early detection and analysis of diabetic retinopathy. 
+                    Our AI-powered system analyzes retinal images to help identify signs of diabetic eye disease,
+                    enabling timely intervention and vision preservation.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToUpload()">
+                        <span>Analyze Retinal Image</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <button class="btn btn-secondary" onclick="learnMore()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        <span>Learn About DR</span>
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="463">0</div>
+                        <div class="stat-label">Million People with Diabetes</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number-text">1 in 3</div>
+                        <div class="stat-label">Diabetics Develop DR</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="95">0</div>
+                        <div class="stat-label">Vision Loss Preventable</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="visual-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="pulse-dot"></div>
+                        <span>Ready!</span>
+                    </div>
+                    <div class="progress-ring">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54"/>
+                            <circle cx="60" cy="60" r="54" class="progress"/>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-value">100</span>
+                            <span class="progress-unit">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Awareness Card -->
+                <div class="awareness-card">
+                    <div class="awareness-label">HEALTH AWARENESS</div>
+                    <p class="awareness-text">
+                        Regular eye examinations can detect diabetic retinopathy early, 
+                        preventing up to 95% of severe vision loss cases with timely treatment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Diabetic Retinopathy Section -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">What is Diabetic Retinopathy?</h2>
+                <p class="section-subtitle">Understanding the disease and its impact on vision</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text-block">
+                    <div class="text-block-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>Definition</h3>
+                    <p>
+                        Diabetic retinopathy (DR) is a diabetes complication that affects the eyes. It is caused by damage 
+                        to the blood vessels of the light-sensitive tissue at the back of the eye (retina). Initially, 
+                        diabetic retinopathy may cause no symptoms or only mild vision problems, but it can eventually 
+                        lead to blindness if left untreated.
+                    </p>
+                </div>
+
+                <div class="about-text-block">
+                    <div class="text-block-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h3>Why It Occurs</h3>
+                    <p>
+                        Diabetic retinopathy develops due to chronic high blood sugar levels associated with diabetes. 
+                        Over time, excess glucose damages the tiny blood vessels in the retina, causing them to leak 
+                        fluid or bleed (microvascular damage). This damage can lead to the formation of abnormal new 
+                        blood vessels and cause swelling in the retina, resulting in progressive vision impairment.
+                    </p>
+                </div>
+
+                <div class="about-text-block">
+                    <div class="text-block-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                    <h3>Why It's Dangerous</h3>
+                    <p>
+                        If left untreated, diabetic retinopathy is a leading cause of preventable blindness in working-age 
+                        adults. As the disease progresses, it can cause severe vision loss through retinal detachment, 
+                        vitreous hemorrhage, or macular edema. Early stages often have no symptoms, making regular 
+                        screening crucial for people with diabetes to prevent irreversible damage.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DR Stages Section -->
+    <section class="stages-section" id="stages">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Five Stages of Diabetic Retinopathy</h2>
+                <p class="section-subtitle">Understanding disease progression from normal to severe</p>
+            </div>
+
+            <div class="stages-grid">
+                <!-- Stage 0: No DR -->
+                <div class="stage-card">
+                    <div class="stage-badge stage-0">Stage 0</div>
+                    <div class="stage-image-wrapper">
+                        <img src="{{ url_for('serve_assets', filename='images/no-dr.png') }}" alt="No Diabetic Retinopathy" class="stage-image">
+                    </div>
+                    <h3 class="stage-title">No Diabetic Retinopathy</h3>
+                    <p class="stage-description">
+                        Normal healthy retina with no visible signs of diabetic retinopathy. Blood vessels appear 
+                        normal with no microaneurysms, hemorrhages, or exudates. Regular monitoring is essential 
+                        for all diabetic patients to detect early changes.
+                    </p>
+                </div>
+
+                <!-- Stage 1: Mild NPDR -->
+                <div class="stage-card">
+                    <div class="stage-badge stage-1">Stage 1</div>
+                    <div class="stage-image-wrapper">
+                        <img src="{{ url_for('serve_assets', filename='images/mild-npdr.png') }}" alt="Mild Non-Proliferative DR" class="stage-image">
+                    </div>
+                    <h3 class="stage-title">Mild Non-Proliferative DR</h3>
+                    <p class="stage-description">
+                        Early stage characterized by microaneurysms (small balloon-like swellings in the retina's 
+                        tiny blood vessels). May show few retinal hemorrhages. Usually no symptoms, but close 
+                        monitoring is recommended.
+                    </p>
+                </div>
+
+                <!-- Stage 2: Moderate NPDR -->
+                <div class="stage-card">
+                    <div class="stage-badge stage-2">Stage 2</div>
+                    <div class="stage-image-wrapper">
+                        <img src="{{ url_for('serve_assets', filename='images/mod-ndpr.png') }}" alt="Moderate Non-Proliferative DR" class="stage-image">
+                    </div>
+                    <h3 class="stage-title">Moderate Non-Proliferative DR</h3>
+                    <p class="stage-description">
+                        Progressive blockage of some retinal blood vessels. Presence of multiple microaneurysms, 
+                        retinal hemorrhages, and possibly hard exudates (lipid deposits). Blood vessels may begin 
+                        to show irregularities. More frequent eye exams required.
+                    </p>
+                </div>
+
+                <!-- Stage 3: Severe NPDR -->
+                <div class="stage-card">
+                    <div class="stage-badge stage-3">Stage 3</div>
+                    <div class="stage-image-wrapper">
+                        <img src="{{ url_for('serve_assets', filename='images/severe-ndpr.png') }}" alt="Severe Non-Proliferative DR" class="stage-image">
+                    </div>
+                    <h3 class="stage-title">Severe Non-Proliferative DR</h3>
+                    <p class="stage-description">
+                        Many blood vessels are blocked, depriving several retinal areas of blood supply. These areas 
+                        send signals to grow new blood vessels. Extensive hemorrhages and cotton-wool spots visible. 
+                        High risk of progression to proliferative stage. Treatment may be necessary.
+                    </p>
+                </div>
+
+                <!-- Stage 4: Proliferative DR -->
+                <div class="stage-card">
+                    <div class="stage-badge stage-4">Stage 4</div>
+                    <div class="stage-image-wrapper">
+                        <img src="{{ url_for('serve_assets', filename='images/pdr.png') }}" alt="Proliferative Diabetic Retinopathy" class="stage-image">
+                    </div>
+                    <h3 class="stage-title">Proliferative Diabetic Retinopathy</h3>
+                    <p class="stage-description">
+                        Most advanced stage where new abnormal blood vessels grow (neovascularization). These fragile 
+                        vessels can leak blood into the vitreous, causing severe vision loss. May lead to retinal 
+                        detachment and glaucoma. Immediate treatment with laser or injections required to prevent blindness.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Normal vs Diabetic Comparison Section -->
+    <section class="comparison-section" id="comparison">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Normal vs Diabetic Retina</h2>
+                <p class="section-subtitle">Visual comparison of healthy and diseased retinal tissue</p>
+            </div>
+
+            <div class="comparison-container">
+                <div class="comparison-card">
+                    <div class="comparison-label healthy">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        <span>Normal Healthy Retina</span>
+                    </div>
+                    <div class="comparison-image-wrapper">
+                        <img src="{{ url_for('serve_assets', filename='images/normal.png') }}" alt="Normal Healthy Retina" class="comparison-image">
+                    </div>
+                    <div class="comparison-features">
+                        <h4>Characteristics:</h4>
+                        <ul>
+                            <li>Clear, well-defined blood vessels</li>
+                            <li>Uniform retinal appearance</li>
+                            <li>Healthy optic disc (pink/orange)</li>
+                            <li>No hemorrhages or exudates</li>
+                            <li>Normal macula without swelling</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="comparison-divider">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </div>
+
+                <div class="comparison-card">
+                    <div class="comparison-label diseased">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>
+                        <span>Diabetic Retinopathy</span>
+                    </div>
+                    <div class="comparison-image-wrapper">
+                        <img src="{{ url_for('serve_assets', filename='images/diabetic-retinopathy.png') }}" alt="Diabetic Retinopathy" class="comparison-image">
+                    </div>
+                    <div class="comparison-features diseased">
+                        <h4>Pathological Changes:</h4>
+                        <ul>
+                            <li>Microaneurysms (dot-like hemorrhages)</li>
+                            <li>Retinal hemorrhages (bleeding)</li>
+                            <li>Hard exudates (lipid deposits)</li>
+                            <li>Cotton-wool spots (nerve damage)</li>
+                            <li>Abnormal new blood vessels (PDR)</li>
+                            <li>Macular edema (swelling)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="analysis">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Upload & Analyze</h2>
+                <p class="section-subtitle">Upload your retinal images for instant AI-powered analysis</p>
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-icon-wrapper">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3 class="upload-title">Drop your retinal image here</h3>
+                    <p class="upload-subtitle">or click to browse from your device</p>
+                    <div class="upload-formats">
+                        <span class="format-badge">JPG</span>
+                        <span class="format-badge">PNG</span>
+                        <span class="format-badge">BMP</span>
+                        <span class="format-badge">TIFF</span>
+                    </div>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </div>
+            </div>
+
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Analysis Results</h2>
+                <p class="section-subtitle">AI-generated segmentation and original comparison</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="card-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        <span>Original Image</span>
+                    </div>
+                    <div class="card-filename" id="originalFilename"></div>
+                    <div class="image-wrapper">
+                        <img id="originalImage" src="" alt="Original Retinal Image">
+                    </div>
+                </div>
+
+                <div class="result-divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+
+                <div class="result-card">
+                    <div class="card-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                        <span>Segmentation Mask</span>
+                    </div>
+                    <div class="card-filename" id="maskFilename"></div>
+                    <div class="image-wrapper">
+                        <img id="maskImage" src="" alt="Segmentation Mask">
+                        <div id="noMaskMessage" class="no-mask-overlay">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="15" y1="9" x2="9" y2="15"/>
+                                <line x1="9" y1="9" x2="15" y2="15"/>
+                            </svg>
+                            <p>No mask available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button class="btn btn-primary" onclick="resetUpload()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="1 4 1 10 7 10"/>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                    </svg>
+                    <span>Analyze Another Image</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Impact Section -->
+    <section class="impact-section" id="impact">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Global Impact of Diabetic Retinopathy</h2>
+                <p class="section-subtitle">Understanding the worldwide burden of this preventable disease</p>
+            </div>
+
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <div class="impact-number">93M+</div>
+                    <div class="impact-label">People Affected Worldwide</div>
+                    <p class="impact-description">
+                        Over 93 million people globally suffer from diabetic retinopathy, making it one of the 
+                        most common diabetic complications.
+                    </p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <line x1="3" y1="3" x2="21" y2="21"/>
+                        </svg>
+                    </div>
+                    <div class="impact-number">#1</div>
+                    <div class="impact-label">Leading Cause of Blindness</div>
+                    <p class="impact-description">
+                        Diabetic retinopathy is the leading cause of preventable blindness among working-age 
+                        adults in developed countries.
+                    </p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <div class="impact-number">$500B+</div>
+                    <div class="impact-label">Annual Healthcare Costs</div>
+                    <p class="impact-description">
+                        The economic burden exceeds $500 billion annually in direct medical costs and lost 
+                        productivity globally.
+                    </p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <div class="impact-number">95%</div>
+                    <div class="impact-label">Preventable with Early Care</div>
+                    <p class="impact-description">
+                        Up to 95% of vision loss from diabetic retinopathy can be prevented with timely 
+                        detection and appropriate treatment.
+                    </p>
+                </div>
+            </div>
+
+            <div class="impact-highlight">
+                <div class="highlight-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </div>
+                <div class="highlight-content">
+                    <h3>The Silent Threat</h3>
+                    <p>
+                        Diabetic retinopathy often develops without early warning signs. By the time symptoms appear, 
+                        significant damage may have already occurred. Regular screening is essential for all individuals 
+                        with diabetes, regardless of whether they experience vision problems.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prevention & Management Section -->
+    <section class="prevention-section" id="prevention">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Prevention & Management</h2>
+                <p class="section-subtitle">Strategies to protect your vision and manage diabetic retinopathy</p>
+            </div>
+
+            <div class="prevention-grid">
+                <!-- Prevention (Before DR) -->
+                <div class="prevention-block">
+                    <div class="prevention-header">
+                        <div class="prevention-icon prevention">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <h3>Prevention Strategies</h3>
+                        <p class="prevention-subtitle">Protecting your vision before DR develops</p>
+                    </div>
+
+                    <div class="prevention-content">
+                        <div class="prevention-item">
+                            <div class="item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div class="item-text">
+                                <h4>Glycemic Control</h4>
+                                <p>
+                                    Maintain tight blood sugar control with HbA1c levels below 7%. Consistent glucose 
+                                    management significantly reduces the risk of developing retinopathy.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="prevention-item">
+                            <div class="item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </div>
+                            <div class="item-text">
+                                <h4>Regular Eye Screening</h4>
+                                <p>
+                                    Annual comprehensive dilated eye exams for all diabetic patients. Type 1 diabetes 
+                                    patients should begin within 5 years of diagnosis; Type 2 at diagnosis.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="prevention-item">
+                            <div class="item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                            </div>
+                            <div class="item-text">
+                                <h4>Blood Pressure Control</h4>
+                                <p>
+                                    Maintain blood pressure below 140/90 mmHg. Hypertension accelerates retinal 
+                                    damage and increases DR progression risk.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="prevention-item">
+                            <div class="item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                    <polyline points="17 11 19 13 23 9"/>
+                                </svg>
+                            </div>
+                            <div class="item-text">
+                                <h4>Lifestyle Modifications</h4>
+                                <p>
+                                    Regular exercise, healthy diet, smoking cessation, and weight management. 
+                                    These factors collectively reduce diabetes complications.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- After Diagnosis -->
+                <div class="prevention-block">
+                    <div class="prevention-header">
+                        <div class="prevention-icon management">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <h3>After DR Diagnosis</h3>
+                        <p class="prevention-subtitle">Treatment and management strategies</p>
+                    </div>
+
+                    <div class="prevention-content">
+                        <div class="prevention-item">
+                            <div class="item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </div>
+                            <div class="item-text">
+                                <h4>Close Monitoring</h4>
+                                <p>
+                                    Increase frequency of eye exams based on DR severity. Mild cases: annually; 
+                                    moderate to severe: every 3-6 months. Use OCT and fluorescein angiography for detailed assessment.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="prevention-item">
+                            <div class="item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 2v6m6-6v6m-6 6v6m6-6v6M2 9h6M2 15h6m8-6h6m-6 6h6"/>
+                                </svg>
+                            </div>
+                            <div class="item-text">
+                                <h4>Laser Photocoagulation</h4>
+                                <p>
+                                    Focal or scatter laser treatment seals leaking blood vessels and reduces abnormal 
+                                    vessel growth. Standard treatment for proliferative DR and macular edema.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="prevention-item">
+                            <div class="item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+                                    <polyline points="17 2 12 7 7 2"/>
+                                </svg>
+                            </div>
+                            <div class="item-text">
+                                <h4>Anti-VEGF Injections</h4>
+                                <p>
+                                    Intravitreal injections of anti-VEGF medications (bevacizumab, ranibizumab, aflibercept) 
+                                    block abnormal blood vessel growth and reduce macular swelling. Highly effective for PDR and DME.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="prevention-item">
+                            <div class="item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                </svg>
+                            </div>
+                            <div class="item-text">
+                                <h4>Early Intervention</h4>
+                                <p>
+                                    Timely treatment at appropriate stages prevents progression to vision-threatening 
+                                    complications. Don't wait for symptoms—proactive care saves vision.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Disclaimer Section -->
+    <section class="disclaimer-section">
+        <div class="section-container">
+            <div class="disclaimer-box">
+                <div class="disclaimer-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                </div>
+                <div class="disclaimer-content">
+                    <h3>Medical Disclaimer</h3>
+                    <p>
+                        <strong>Important Notice:</strong> This system is designed for educational and research purposes only 
+                        and is NOT a medical diagnosis tool. The AI analysis provided should not be used as a substitute for 
+                        professional medical advice, diagnosis, or treatment. Always seek the advice of qualified healthcare 
+                        providers with any questions regarding diabetic retinopathy or other medical conditions. Never disregard 
+                        professional medical advice or delay seeking it because of information obtained from this system. 
+                        If you think you may have a medical emergency, call your doctor or emergency services immediately.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loader -->
+    <div class="loader-overlay" id="loader" style="display: none;">
+        <div class="loader-content">
+            <div class="loader-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <svg class="spinner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </div>
+            <h3 class="loader-title">Analyzing Image</h3>
+            <p class="loader-text">Processing your retinal image with AI...</p>
+            <div class="loader-progress">
+                <div class="loader-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Key Features</h2>
+                <p class="section-subtitle">Powered by advanced artificial intelligence</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">AI-Powered Detection</h3>
+                    <p class="feature-description">
+                        Advanced deep learning algorithms for accurate retinopathy detection and segmentation
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Instant Analysis</h3>
+                    <p class="feature-description">
+                        Get immediate results with automated mask generation and detailed visualization
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Secure & Private</h3>
+                    <p class="feature-description">
+                        Your medical images are processed securely with complete data privacy protection
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                        <span>DR Insight</span>
+                    </div>
+                    <p class="footer-description">
+                        Advanced AI-powered diabetic retinopathy detection and analysis platform.
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Platform</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#features">Features</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#analysis">Analysis</a></li>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">Support</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DR Insight. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
